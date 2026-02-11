@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Muhammad Rizal Falafi | Project Portfolio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#25aff4",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #101c22;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #25aff4;
+            border-radius: 10px;
+        }
+        .circuit-pattern {
+            background-image: radial-gradient(circle, #25aff422 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen font-display custom-scrollbar transition-colors duration-300">
+
+<!-- Navigation Header -->
+<nav class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <div class="flex flex-col">
+                <span class="text-xl font-bold tracking-tight text-primary uppercase">M. Rizal Falafi</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium tracking-widest uppercase">Electrical Engineer &amp; Programmer</span>
+            </div>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a class="text-primary font-semibold border-b-2 border-primary pb-1" href="#portfolio">Portfolio</a>
+                <a class="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">Resume</a>
+                <a class="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#contact">Contact</a>
+                <button class="bg-primary text-white px-5 py-2 rounded-lg font-medium hover:bg-opacity-90 transition-all flex items-center gap-2">
+                    <span class="material-icons text-sm">download</span>
+                    CV
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<header class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="max-w-3xl">
+        <h1 class="text-4xl md:text-6xl font-bold mb-6">Innovative solutions at the intersection of <span class="text-primary">hardware</span> and <span class="text-primary">software</span>.</h1>
+        <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            Explore a collection of technical projects ranging from industrial automation and electrical systems design to full-stack web development and predictive data modeling.
+        </p>
+    </div>
+</header>
+
+<!-- Filter Bar -->
+<div id="portfolio" class="sticky top-20 z-40 bg-background-light dark:bg-background-dark py-6 border-y border-primary/5 mb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar" id="filter-buttons">
+                <button data-filter="all" class="filter-btn bg-primary text-white px-6 py-2 rounded-full text-sm font-semibold transition-all">All Projects</button>
+                <button data-filter="engineering" class="filter-btn bg-primary/10 text-slate-700 dark:text-slate-300 hover:bg-primary/20 px-6 py-2 rounded-full text-sm font-semibold transition-all">Engineering</button>
+                <button data-filter="software" class="filter-btn bg-primary/10 text-slate-700 dark:text-slate-300 hover:bg-primary/20 px-6 py-2 rounded-full text-sm font-semibold transition-all">Software</button>
+                <button data-filter="analysis" class="filter-btn bg-primary/10 text-slate-700 dark:text-slate-300 hover:bg-primary/20 px-6 py-2 rounded-full text-sm font-semibold transition-all">Analysis</button>
+            </div>
+            <div class="relative w-full md:w-64">
+                <span class="absolute inset-y-0 left-3 flex items-center text-slate-400">
+                    <span class="material-icons text-sm">search</span>
+                </span>
+                <input id="project-search" class="w-full bg-slate-100 dark:bg-slate-800/50 border-none rounded-lg pl-10 text-sm focus:ring-1 focus:ring-primary text-slate-700 dark:text-slate-300" placeholder="Search technology..." type="text"/>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Portfolio Grid -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="project-grid">
+        <!-- Project Card 1: Engineering -->
+        <div class="project-card group bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/50 rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10 flex flex-col" data-category="engineering" data-tags="siemens tia scada modbus tcp">
+            <div class="relative h-56 overflow-hidden">
+                <img alt="PLC System" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=800"/>
+                <div class="absolute top-4 left-4">
+                    <span class="bg-blue-600 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Engineering</span>
+                </div>
+            </div>
+            <div class="p-6 flex-grow">
+                <h3 class="text-xl font-bold mb-3 group-hover:text-primary transition-colors">PLC-based Automation System</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                    Designed and implemented a fully automated bottling sequence for a local manufacturing plant using Siemens S7-1200.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">Siemens TIA</span>
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">SCADA</span>
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">Modbus TCP</span>
+                </div>
+            </div>
+            <div class="p-6 pt-0 mt-auto flex justify-between items-center">
+                <a class="text-primary text-sm font-semibold flex items-center hover:underline" href="#">
+                    Case Study <span class="material-icons text-sm ml-1">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Project Card 2: Software -->
+        <div class="project-card group bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/50 rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10 flex flex-col" data-category="software" data-tags="react.js node.js postgresql">
+            <div class="relative h-56 overflow-hidden">
+                <img alt="Code Dashboard" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800"/>
+                <div class="absolute top-4 left-4">
+                    <span class="bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Software</span>
+                </div>
+            </div>
+            <div class="p-6 flex-grow">
+                <h3 class="text-xl font-bold mb-3 group-hover:text-primary transition-colors">Smart Inventory Management</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                    A real-time asset tracking web application built for an engineering firm to manage specialized equipment and calibration schedules.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">React.js</span>
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">Node.js</span>
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">PostgreSQL</span>
+                </div>
+            </div>
+            <div class="p-6 pt-0 mt-auto flex justify-between items-center">
+                <a class="text-primary text-sm font-semibold flex items-center hover:underline" href="#">
+                    View Demo <span class="material-icons text-sm ml-1">open_in_new</span>
+                </a>
+                <a class="text-slate-400 hover:text-white transition-colors" href="#">
+                    <span class="material-icons">code</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Project Card 3: Analysis -->
+        <div class="project-card group bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/50 rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10 flex flex-col" data-category="analysis" data-tags="python tensorflow matplotlib">
+            <div class="relative h-56 overflow-hidden">
+                <img alt="Data Visualization" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1551288049-bbda38a8f1ad?auto=format&fit=crop&q=80&w=800"/>
+                <div class="absolute top-4 left-4">
+                    <span class="bg-amber-600 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Analysis</span>
+                </div>
+            </div>
+            <div class="p-6 flex-grow">
+                <h3 class="text-xl font-bold mb-3 group-hover:text-primary transition-colors">Power Grid Load Forecasting</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                    Machine learning model for predicting peak load demands in urban electrical grids using historical usage and weather patterns.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">Python</span>
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">TensorFlow</span>
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">Matplotlib</span>
+                </div>
+            </div>
+            <div class="p-6 pt-0 mt-auto flex justify-between items-center">
+                <a class="text-primary text-sm font-semibold flex items-center hover:underline" href="#">
+                    Read Report <span class="material-icons text-sm ml-1">description</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Project Card 4: Engineering -->
+        <div class="project-card group bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/50 rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10 flex flex-col" data-category="engineering" data-tags="arduino opencv c++">
+            <div class="relative h-56 overflow-hidden">
+                <img alt="Robotics" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800"/>
+                <div class="absolute top-4 left-4">
+                    <span class="bg-blue-600 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Engineering</span>
+                </div>
+            </div>
+            <div class="p-6 flex-grow">
+                <h3 class="text-xl font-bold mb-3 group-hover:text-primary transition-colors">3-Axis Robotic Sorter</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                    Integrated hardware-software solution for high-speed component sorting using computer vision and Arduino controllers.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">Arduino</span>
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">OpenCV</span>
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">C++</span>
+                </div>
+            </div>
+            <div class="p-6 pt-0 mt-auto">
+                <a class="text-primary text-sm font-semibold flex items-center hover:underline" href="#">
+                    Project Documentation <span class="material-icons text-sm ml-1">link</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Project Card 5: Software -->
+        <div class="project-card group bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/50 rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10 flex flex-col" data-category="software" data-tags="go docker redis">
+            <div class="relative h-56 overflow-hidden">
+                <img alt="Server Infrastructure" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc48?auto=format&fit=crop&q=80&w=800"/>
+                <div class="absolute top-4 left-4">
+                    <span class="bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Software</span>
+                </div>
+            </div>
+            <div class="p-6 flex-grow">
+                <h3 class="text-xl font-bold mb-3 group-hover:text-primary transition-colors">Microservices Gateway</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                    Custom API gateway designed to handle high-traffic authentication and routing for distributed IoT sensor networks.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">Go</span>
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">Docker</span>
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">Redis</span>
+                </div>
+            </div>
+            <div class="p-6 pt-0 mt-auto flex justify-between items-center">
+                <a class="text-primary text-sm font-semibold flex items-center hover:underline" href="#">
+                    Github Repository <span class="material-icons text-sm ml-1">launch</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Project Card 6: Analysis -->
+        <div class="project-card group bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/50 rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10 flex flex-col" data-category="analysis" data-tags="r statistics pandas bigquery">
+            <div class="relative h-56 overflow-hidden">
+                <img alt="Financial Chart" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800"/>
+                <div class="absolute top-4 left-4">
+                    <span class="bg-amber-600 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Analysis</span>
+                </div>
+            </div>
+            <div class="p-6 flex-grow">
+                <h3 class="text-xl font-bold mb-3 group-hover:text-primary transition-colors">Solar Yield Optimization</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                    Data-driven analysis identifying 15% efficiency gains for residential solar arrays through tilt-angle optimization algorithms.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">R Statistics</span>
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">Pandas</span>
+                    <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-mono rounded">BigQuery</span>
+                </div>
+            </div>
+            <div class="p-6 pt-0 mt-auto">
+                <a class="text-primary text-sm font-semibold flex items-center hover:underline" href="#">
+                    View Analysis <span class="material-icons text-sm ml-1">insights</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load More Section -->
+    <div class="mt-16 text-center">
+        <button class="px-8 py-3 border border-primary text-primary hover:bg-primary hover:text-white transition-all font-semibold rounded-lg inline-flex items-center gap-2">
+            Show More Projects
+            <span class="material-icons text-sm">expand_more</span>
+        </button>
+    </div>
+</main>
+
+<!-- Contact Section -->
+<section id="contact" class="relative py-24 px-6 lg:px-12 overflow-hidden border-t border-primary/10">
+    <div class="absolute inset-0 circuit-pattern opacity-20 pointer-events-none"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -z-10 transform translate-x-1/2 -translate-y-1/2"></div>
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-16 text-center lg:text-left">
+            <h2 class="text-4xl lg:text-5xl font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
+                Let's <span class="text-primary">Collaborate</span>
+            </h2>
+            <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl">
+                Whether you have an electrical engineering challenge or a programming project in mind, I'm always open to discussing new opportunities and technical solutions.
+            </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <!-- Contact Form -->
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900/50 p-8 lg:p-10 rounded-xl border border-slate-200 dark:border-primary/20 backdrop-blur-sm shadow-xl">
+                <form action="#" class="space-y-6" id="contact-form">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2 group">
+                            <label class="text-sm font-medium text-slate-700 dark:text-slate-300 group-focus-within:text-primary transition-colors" for="full-name">Full Name</label>
+                            <input required class="w-full bg-slate-50 dark:bg-background-dark border-slate-200 dark:border-primary/30 rounded-lg py-3 px-4 focus:ring-primary focus:border-primary text-slate-900 dark:text-white transition-all outline-none" id="full-name" name="name" placeholder="John Doe" type="text"/>
+                        </div>
+                        <div class="space-y-2 group">
+                            <label class="text-sm font-medium text-slate-700 dark:text-slate-300 group-focus-within:text-primary transition-colors" for="email">Email Address</label>
+                            <input required class="w-full bg-slate-50 dark:bg-background-dark border-slate-200 dark:border-primary/30 rounded-lg py-3 px-4 focus:ring-primary focus:border-primary text-slate-900 dark:text-white transition-all outline-none" id="email" name="email" placeholder="john@example.com" type="email"/>
+                        </div>
+                    </div>
+                    <div class="space-y-2 group">
+                        <label class="text-sm font-medium text-slate-700 dark:text-slate-300 group-focus-within:text-primary transition-colors" for="subject">Subject</label>
+                        <input required class="w-full bg-slate-50 dark:bg-background-dark border-slate-200 dark:border-primary/30 rounded-lg py-3 px-4 focus:ring-primary focus:border-primary text-slate-900 dark:text-white transition-all outline-none" id="subject" name="subject" placeholder="Project Inquiry" type="text"/>
+                    </div>
+                    <div class="space-y-2 group">
+                        <label class="text-sm font-medium text-slate-700 dark:text-slate-300 group-focus-within:text-primary transition-colors" for="message">Message</label>
+                        <textarea required class="w-full bg-slate-50 dark:bg-background-dark border-slate-200 dark:border-primary/30 rounded-lg py-3 px-4 focus:ring-primary focus:border-primary text-slate-900 dark:text-white transition-all outline-none resize-none" id="message" name="message" placeholder="Tell me about your project..." rows="5"></textarea>
+                    </div>
+                    <button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-lg flex items-center justify-center space-x-2 transition-all transform hover:-translate-y-1 shadow-lg shadow-primary/20" type="submit">
+                        <span>Send Message</span>
+                        <span class="material-icons text-sm">send</span>
+                    </button>
+                </form>
+            </div>
+            <!-- Social Connectivity Hub -->
+            <div class="lg:col-span-5 space-y-8">
+                <div class="bg-primary/5 border-l-4 border-primary p-6 rounded-r-xl">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Connect Directly</h3>
+                    <p class="text-slate-600 dark:text-slate-400">Prefer direct communication? Reach out via social platforms or email.</p>
+                </div>
+                <div class="space-y-4">
+                    <a class="flex items-center p-4 bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-primary/10 rounded-xl hover:border-primary transition-all group" href="mailto:contact@rizalfalafi.com">
+                        <div class="w-12 h-12 flex items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                            <span class="material-icons">email</span>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-xs font-semibold text-primary uppercase tracking-wider">Email</p>
+                            <p class="text-slate-900 dark:text-slate-100 font-medium">contact@rizalfalafi.com</p>
+                        </div>
+                    </a>
+                    <a class="flex items-center p-4 bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-primary/10 rounded-xl hover:border-primary transition-all group" href="#">
+                        <div class="w-12 h-12 flex items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-all text-2xl font-bold">in</div>
+                        <div class="ml-4">
+                            <p class="text-xs font-semibold text-primary uppercase tracking-wider">LinkedIn</p>
+                            <p class="text-slate-900 dark:text-slate-100 font-medium">Muhammad Rizal Falafi</p>
+                        </div>
+                    </a>
+                    <a class="flex items-center p-4 bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-primary/10 rounded-xl hover:border-primary transition-all group" href="#">
+                        <div class="w-12 h-12 flex items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                            <svg class="w-6 h-6 fill-current" viewbox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-xs font-semibold text-primary uppercase tracking-wider">GitHub</p>
+                            <p class="text-slate-900 dark:text-slate-100 font-medium">github.com/rizalfalafi</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="pt-6">
+                    <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-primary/20 h-48 relative shadow-inner grayscale contrast-125 opacity-70">
+                        <img alt="Map" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&q=80&w=800"/>
+                        <div class="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
+                        <div class="absolute bottom-4 left-4 bg-background-dark/80 backdrop-blur px-3 py-1 rounded text-xs text-primary border border-primary/30">
+                            Based in Indonesia
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-white dark:bg-background-dark border-t border-slate-200 dark:border-primary/10 py-12 px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0">
+            <!-- Logo & Info -->
+            <div class="flex flex-col items-center md:items-start space-y-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary rounded flex items-center justify-center text-white font-bold text-xl">RF</div>
+                    <span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white uppercase">Falafi</span>
+                </div>
+                <p class="text-sm text-slate-500 dark:text-slate-400 max-w-xs text-center md:text-left">
+                    Bridging the gap between hardware engineering and software development with precision.
+                </p>
+            </div>
+            <!-- Footer Links -->
+            <nav class="flex flex-wrap justify-center gap-8">
+                <a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">Home</a>
+                <a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#portfolio">Projects</a>
+                <a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">Experience</a>
+                <a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#contact">Contact</a>
+            </nav>
+            <!-- Back to top -->
+            <div class="flex items-center space-x-4">
+                <button id="back-to-top" class="w-10 h-10 rounded-full border border-slate-200 dark:border-primary/20 flex items-center justify-center text-slate-500 hover:bg-primary hover:text-white hover:border-primary transition-all">
+                    <span class="material-icons">arrow_upward</span>
+                </button>
+            </div>
+        </div>
+        <hr class="my-8 border-slate-200 dark:border-primary/5"/>
+        <div class="flex flex-col md:flex-row justify-between items-center text-xs text-slate-400 space-y-4 md:space-y-0">
+            <p>© 2024 Muhammad Rizal Falafi. Built with precision and passion.</p>
+            <div class="flex space-x-6">
+                <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                <a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        const searchInput = document.getElementById('project-search');
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        // Filtering Logic
+        function filterProjects() {
+            const activeFilter = document.querySelector('.filter-btn.bg-primary').getAttribute('data-filter');
+            const searchTerm = searchInput.value.toLowerCase();
+
+            projectCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const tags = card.getAttribute('data-tags');
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                
+                const matchesFilter = activeFilter === 'all' || category === activeFilter;
+                const matchesSearch = title.includes(searchTerm) || tags.includes(searchTerm);
+
+                if (matchesFilter && matchesSearch) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update UI
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white');
+                    b.classList.add('bg-primary/10', 'text-slate-700', 'dark:text-slate-300');
+                });
+                btn.classList.add('bg-primary', 'text-white');
+                btn.classList.remove('bg-primary/10', 'text-slate-700', 'dark:text-slate-300');
+                
+                filterProjects();
+            });
+        });
+
+        searchInput.addEventListener('input', filterProjects);
+
+        // Scroll to top
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Form Submission (Simulated)
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = contactForm.querySelector('button');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<span>Message Sent!</span><span class="material-icons text-sm">check</span>';
+            btn.classList.replace('bg-primary', 'bg-emerald-600');
+            
+            contactForm.reset();
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.classList.replace('bg-emerald-600', 'bg-primary');
+            }, 3000);
+        });
+    });
+</script>
+
+</body>
+</html>
